@@ -5,17 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OI NGUETTA NGUETTA — Architecte Cloud &amp; Infrastructures IT</title>
   <meta name="description" content="OI NGUETTA NGUETTA — Architecte Cloud & Infrastructures IT | Cloud hybride | Microsoft Azure & Microsoft 365 | Active Directory & Entra ID | Cybersécurité | Fondateur & COO d'AFRIKA NT." />
+  <link rel="canonical" href="https://portfolio-ngong.vercel.app/" />
 
   <!-- Open Graph / Partage social -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:title" content="OI NGUETTA — Architecte Cloud &amp; Infrastructures IT" />
+  <meta property="og:url" content="https://portfolio-ngong.vercel.app/" />
+  <meta property="og:title" content="OI NGUETTA NGUETTA — Architecte Cloud &amp; Infrastructures IT" />
   <meta property="og:description" content="Cloud hybride, infrastructures d'entreprise, cybersécurité, automatisation et conseil (AFRIKA NT)." />
- <meta property="og:image" content="https://portfolio-ngong.vercel.app/assets/portrait.jpg" />
+  <meta property="og:image" content="https://portfolio-ngong.vercel.app/assets/portrait.jpg" />
+
+  <!-- Google Search Console Verification -->
   <meta name="google-site-verification" content="iV2reZ8TB8DiGUsjP77-73CjlqYRt8S6LSFT15HcmgU" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236B162C'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23D4AF37'%3EON%3C/text%3E%3C/svg%3E" />
+
+  <!-- Favicon SVG Monogramme ON (Bordeaux & Or) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236B162C'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23D4AF37'%3EON%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="./assets/portrait.jpg" />
-  
+
   <!-- Google Fonts: Inter & Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,14 +66,13 @@
       --burgundy-hover: #8A1E3A;
       --gold: #B38B22;
       --gold-light: #D4AF37;
-      --cyan: #6B162C;
       --text: #1A181B;
       --muted: #5E565B;
     }
 
     *, *::before, *::after {
-  box-sizing: border-box;
-}
+      box-sizing: border-box;
+    }
 
     body {
       background-color: var(--bg);
@@ -252,6 +257,30 @@
       color: var(--burgundy);
       background: rgba(107, 22, 44, 0.05);
     }
+
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+
+    .filter-btn.active {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+    }
   </style>
 </head>
 <body class="bg-grid antialiased selection:bg-burgundy/15 selection:text-burgundy">
@@ -268,10 +297,12 @@
         OI NGUETTA NGUETTA
       </a>
 
-      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-8 text-sm text-muted font-medium">
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-7 text-sm text-muted font-medium">
         <a href="#overview" class="transition-colors hover:text-ink">Présentation</a>
         <a href="#projects" class="transition-colors hover:text-ink">Projets</a>
         <a href="#skills" class="transition-colors hover:text-ink">Compétences</a>
+        <a href="#certifications" class="transition-colors hover:text-ink">Certifications</a>
+        <a href="#publications" class="transition-colors hover:text-ink">Publications</a>
         <a href="#experience" class="transition-colors hover:text-ink">Expérience</a>
         <a href="#contact" class="rounded-full border border-burgundy/40 px-4 py-1.5 text-burgundy transition-all hover:bg-burgundy hover:text-white hover:border-burgundy">Contact</a>
       </nav>
@@ -288,6 +319,8 @@
         <a href="#overview" class="mobile-link py-1 transition-colors hover:text-ink">Présentation</a>
         <a href="#projects" class="mobile-link py-1 transition-colors hover:text-ink">Projets</a>
         <a href="#skills" class="mobile-link py-1 transition-colors hover:text-ink">Compétences</a>
+        <a href="#certifications" class="mobile-link py-1 transition-colors hover:text-ink">Certifications</a>
+        <a href="#publications" class="mobile-link py-1 transition-colors hover:text-ink">Publications &amp; Veille</a>
         <a href="#experience" class="mobile-link py-1 transition-colors hover:text-ink">Expérience</a>
         <a href="#contact" class="mobile-link py-1 text-burgundy font-semibold transition-colors hover:text-burgundyLight">Contact</a>
       </nav>
@@ -297,10 +330,15 @@
   <main class="mx-auto max-w-6xl px-6 lg:px-8">
 
     <!-- 2. Hero / Aperçu du profil -->
-    <section id="overview" class="py-20 md:py-28 lg:py-32">
+    <section id="overview" class="py-16 md:py-24 lg:py-28">
       <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-6 reveal">
-          <p class="eyebrow">01 · Architecte Cloud &amp; Infrastructures IT</p>
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/[0.08] px-3.5 py-1 text-xs font-medium text-ink">
+            <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
+            Disponible · Opportunités internationales &amp; Conseil
+          </div>
+
+          <p class="eyebrow block">01 · Architecte Cloud &amp; Infrastructures IT</p>
           <h1 class="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl leading-[1.08]">
             Concevoir. Sécuriser. Transformer.
           </h1>
@@ -308,13 +346,28 @@
             Cloud hybride · Infrastructure d'entreprise · Cybersécurité · Automatisation
           </p>
 
-          <div class="mt-8 border-l-2 border-burgundy/60 pl-6">
+          <div class="mt-7 border-l-2 border-burgundy/60 pl-6">
             <p class="lead">Expérience en ingénierie systèmes et réseaux, infrastructures d'entreprise, Cloud hybride et cybersécurité, dans des environnements multi-sites. Fondateur, COO &amp; RSSI d'<strong>AFRIKA NT</strong>, dédié aux services managés, à la cybersécurité, au Cloud et à la transformation numérique.</p>
           </div>
 
-          <p class="muted" style="margin-top:24px">
-            Abidjan, Côte d'Ivoire · Marché international ·
-            <a style="color:var(--burgundy)" href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener" class="font-medium underline decoration-gold underline-offset-4 transition-colors hover:text-burgundyLight">LinkedIn</a>
+          <!-- Boutons CTA (CV + Contact) -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="./assets/cv.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-burgundy px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:bg-burgundyLight hover:-translate-y-0.5">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Télécharger mon CV
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-burgundy/40 bg-white px-6 py-3 text-sm font-medium text-burgundy transition-all hover:border-burgundy hover:bg-burgundy/[0.04]">
+              Me contacter
+            </a>
+            <a href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-muted transition-colors hover:text-burgundy">
+              LinkedIn ↗
+            </a>
+          </div>
+
+          <p class="muted mt-5 text-sm">
+            Abidjan, Côte d'Ivoire · Marché international
           </p>
         </div>
 
@@ -339,7 +392,29 @@
       </div>
     </section>
 
-    <div class="h-px w-full bg-line"></div>
+    <!-- 2b. Bande de Chiffres Clés -->
+    <section aria-label="Chiffres clés" class="py-10 reveal">
+      <div class="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-surface p-6 md:grid-cols-4 md:gap-8 md:p-8">
+        <div class="border-l-2 border-gold pl-4">
+          <p class="font-display text-2xl font-bold text-burgundy sm:text-3xl">10+</p>
+          <p class="mt-1 text-xs font-medium uppercase tracking-wider text-muted">Filiales multi-sites</p>
+        </div>
+        <div class="border-l-2 border-gold pl-4">
+          <p class="font-display text-2xl font-bold text-burgundy sm:text-3xl">Tier 0/1/2</p>
+          <p class="mt-1 text-xs font-medium uppercase tracking-wider text-muted">Isolation AD &amp; IAM</p>
+        </div>
+        <div class="border-l-2 border-gold pl-4">
+          <p class="font-display text-2xl font-bold text-burgundy sm:text-3xl">IaC &amp; CI</p>
+          <p class="mt-1 text-xs font-medium uppercase tracking-wider text-muted">PowerShell &amp; Ansible</p>
+        </div>
+        <div class="border-l-2 border-gold pl-4">
+          <p class="font-display text-2xl font-bold text-burgundy sm:text-3xl">End-to-End</p>
+          <p class="mt-1 text-xs font-medium uppercase tracking-wider text-muted">Support → Archi &amp; RSSI</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-px w-full bg-line mt-8"></div>
 
     <!-- 3. Projets sélectionnés -->
     <section id="projects" class="py-20 md:py-28">
@@ -362,7 +437,7 @@
             Architecture Active Directory &amp; Microsoft Entra ID (Identité Hybride)
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-muted">
-            Consolidation, gouvernance OU/GPO, MFA, accès conditionnel et automatisation PowerShell.
+            Consolidation multi-filiales, modèle Tier 0/1/2, Windows LAPS, gMSA, accès conditionnel et durcissement audité sous PingCastle.
           </p>
         </article>
 
@@ -377,7 +452,7 @@
             Architecture Réseau d'Entreprise &amp; Sécurité Périmétrique
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-muted">
-            Segmentation VLAN, politiques Fortinet au moindre privilège, durcissement DNS/DHCP et routage résilient.
+            Segmentation VLAN, politiques Fortinet au moindre privilège, interconnexions sécurisées Tailscale et durcissement DNS/DHCP.
           </p>
         </article>
 
@@ -392,7 +467,7 @@
             Virtualisation Hyper-V, Haute Disponibilité &amp; Résilience
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-muted">
-            Modèles Sysprep standardisés, haute disponibilité, sauvegardes et reprise après sinistre testée.
+            Hôtes HPE ProLiant, migrations de VM à chaud (Kerberos constrained delegation), modèles Sysprep et PRA/PCA testés.
           </p>
         </article>
 
@@ -404,10 +479,10 @@
             </svg>
           </div>
           <h3 class="font-display text-lg font-semibold text-ink leading-snug">
-            Supervision, Observabilité &amp; Centralisation des Logs
+            Supervision, Observabilité &amp; SIEM
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-muted">
-            Zabbix, Prometheus, Grafana, Elastic et corrélation centralisée des journaux système et sécurité.
+            Intégration GLPI 11, Zabbix 7.0, Centreon, Wazuh SIEM (règles XML sur mesure) et centralisation des journaux de sécurité.
           </p>
         </article>
 
@@ -415,14 +490,14 @@
           <div class="mb-5 flex items-center justify-between">
             <span class="font-display text-xs font-semibold tracking-widest text-gold">05</span>
             <svg class="h-6 w-6 text-burgundy" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" />
             </svg>
           </div>
           <h3 class="font-display text-lg font-semibold text-ink leading-snug">
-            Automatisation &amp; Standardisation des Opérations (PowerShell &amp; Ansible)
+            Automatisation PowerShell &amp; Ansible
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-muted">
-            Scripts idempotents (.psd1/.csv, -WhatIf, Pester v5, SHA-256) et playbooks déclaratifs Ansible.
+            Scripts idempotents pilotés par <code>.psd1/.csv</code> (<code>-WhatIf</code>, SHA-256, logs structurés) et playbooks Ansible over WinRM/JEA.
           </p>
         </article>
 
@@ -434,10 +509,10 @@
             </svg>
           </div>
           <h3 class="font-display text-lg font-semibold text-ink leading-snug">
-            AFRIKA NT — Conseil, Cybersécurité, Cloud &amp; Services Managés
+            AFRIKA NT — Conseil, Cybersécurité &amp; Services Managés
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-muted">
-            Stratégie, audits, transformation Cloud et gouvernance de la sécurité.
+            Stratégie, audits, infogérance MSP/MSSP, déploiement Microsoft 365 / Copilot et accompagnement Cloud pour PME.
           </p>
         </article>
       </div>
@@ -473,7 +548,7 @@
             <span class="skill-pill">Durcissement AD</span>
             <span class="skill-pill">PAWs / Tier 0</span>
             <span class="skill-pill">Fortinet</span>
-            <span class="skill-pill">Kaspersky</span>
+            <span class="skill-pill">Kaspersky Next XDR</span>
             <span class="skill-pill">Wazuh</span>
             <span class="skill-pill">Microsoft Sentinel</span>
             <span class="skill-pill">PRA/PCA</span>
@@ -484,7 +559,7 @@
           <h3 class="font-display text-lg font-semibold text-ink mb-5">Cloud, Automation &amp; DevOps</h3>
           <div class="flex flex-wrap gap-2.5">
             <span class="skill-pill">Microsoft Azure</span>
-            <span class="skill-pill">Microsoft 365</span>
+            <span class="skill-pill">Microsoft 365 &amp; Intune</span>
             <span class="skill-pill">Microsoft Entra ID</span>
             <span class="skill-pill">PowerShell idempotent</span>
             <span class="skill-pill">Ansible</span>
@@ -508,9 +583,122 @@
 
     <div class="h-px w-full bg-line"></div>
 
-    <!-- 5. Expérience (SANS AUCUNE DATE) -->
+    <!-- 5. Certifications & Formations -->
+    <section id="certifications" class="py-20 md:py-28">
+      <div class="reveal mb-14 max-w-2xl">
+        <p class="eyebrow">04 · Certifications &amp; Formations</p>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          Validation technique &amp; continue.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div class="card reveal p-6">
+          <span class="inline-block rounded-full bg-burgundy/10 px-3 py-1 text-xs font-semibold text-burgundy">Certifié</span>
+          <h3 class="mt-4 font-display text-lg font-semibold text-ink">Kaspersky Next XDR Optimum</h3>
+          <p class="mt-2 text-sm text-muted">EDR, isolation automatisée, IOC Scan, intégration Active Directory LDAPS et réponse aux incidents SOC.</p>
+        </div>
+
+        <div class="card reveal p-6" style="transition-delay: 60ms;">
+          <span class="inline-block rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold text-ink">En cours</span>
+          <h3 class="mt-4 font-display text-lg font-semibold text-ink">Microsoft Azure (AZ-104) &amp; Entra ID</h3>
+          <p class="mt-2 text-sm text-muted">Administration des identités hybrides, réseaux virtuels, gouvernance Azure et automatisation Intune / SC-300.</p>
+        </div>
+
+        <div class="card reveal p-6" style="transition-delay: 120ms;">
+          <span class="inline-block rounded-full bg-surfaceHover px-3 py-1 text-xs font-semibold text-muted">Formation continue</span>
+          <h3 class="mt-4 font-display text-lg font-semibold text-ink">ISO/IEC 27001, SOC &amp; ISO/IEC 42001</h3>
+          <p class="mt-2 text-sm text-muted">Implémentation SMSI, analyse SOC, gouvernance de la sécurité de l'information et management de l'IA.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-px w-full bg-line"></div>
+
+    <!-- 6. Publications, Posts LinkedIn & Veille Technologique -->
+    <section id="publications" class="py-20 md:py-28">
+      <div class="reveal mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl">
+          <p class="eyebrow">05 · Publications &amp; Veille Tech</p>
+          <h2 class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Articles, retours de lab &amp; posts LinkedIn.
+          </h2>
+        </div>
+
+        <!-- Filtres interactifs -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les publications">
+          <button class="filter-btn active" data-filter="all">Tout</button>
+          <button class="filter-btn" data-filter="linkedin">Posts LinkedIn</button>
+          <button class="filter-btn" data-filter="article">Articles &amp; Labs</button>
+          <button class="filter-btn" data-filter="veille">Veille Tech</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3" id="publications-grid">
+        <!-- Carte 1 : Article / Lab -->
+        <article class="card pub-card reveal flex flex-col justify-between p-7" data-category="article">
+          <div>
+            <div class="mb-4 flex items-center justify-between text-xs font-display font-semibold uppercase tracking-wider">
+              <span class="text-burgundy">Article · Lab</span>
+              <span class="text-muted">GitHub</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-ink leading-snug">
+              iam-hybrid-lab : Durcissement AD &amp; Identité Hybride
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Provisioning PowerShell idempotent, isolation Tier 0/1/2, scénarios offensifs/défensifs (Kerberoasting, AD CS) et suivi PingCastle.
+            </p>
+          </div>
+          <a href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline">
+            Lire le retour d'expérience →
+          </a>
+        </article>
+
+        <!-- Carte 2 : Post LinkedIn -->
+        <article class="card pub-card reveal flex flex-col justify-between p-7" data-category="linkedin" style="transition-delay: 60ms;">
+          <div>
+            <div class="mb-4 flex items-center justify-between text-xs font-display font-semibold uppercase tracking-wider">
+              <span class="text-gold">Post LinkedIn</span>
+              <span class="text-muted">Cybersécurité</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-ink leading-snug">
+              Kaspersky Next XDR Optimum dans un SOC réduit
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Garde-fous avant d'activer l'isolation automatique, délégation AD LDAPS par GUID et corrélation des événements critiques sous Wazuh.
+            </p>
+          </div>
+          <a href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline">
+            Voir sur LinkedIn →
+          </a>
+        </article>
+
+        <!-- Carte 3 : Veille Tech -->
+        <article class="card pub-card reveal flex flex-col justify-between p-7" data-category="veille" style="transition-delay: 120ms;">
+          <div>
+            <div class="mb-4 flex items-center justify-between text-xs font-display font-semibold uppercase tracking-wider">
+              <span class="text-ink">Veille Tech</span>
+              <span class="text-muted">Microsoft · Cloud</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-ink leading-snug">
+              Windows Server vNext, Intune &amp; Portails M365
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Notes de veille sur ReFS boot, SMB Policy Controller, l'automatisation des paquets Win32 Intune et la gouvernance Entra ID.
+            </p>
+          </div>
+          <a href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline">
+            Suivre ma veille →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <div class="h-px w-full bg-line"></div>
+
+    <!-- 7. Expérience -->
     <section id="experience" class="py-20 md:py-28 reveal">
-      <p class="eyebrow">04 · Expérience</p>
+      <p class="eyebrow">06 · Expérience</p>
       <h2 class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl mb-12">
         Des opérations à l'architecture.
       </h2>
@@ -556,9 +744,9 @@
       </div>
     </section>
 
-    <!-- 6. Section Contact -->
+    <!-- 8. Section Contact -->
     <section id="contact" class="py-24 md:py-32 reveal">
-      <p class="eyebrow">05 · Contact</p>
+      <p class="eyebrow">07 · Contact</p>
       <p class="contact">Ouvert aux opportunités<br>internationales &amp; partenariats.<br>
         <a href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener">Échanger sur LinkedIn →</a>
       </p>
@@ -571,6 +759,7 @@
   </main>
 
   <script>
+    // Menu mobile
     const menuToggle = document.getElementById('menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
     const mobileLinks = document.querySelectorAll('.mobile-link');
@@ -587,6 +776,27 @@
       });
     }
 
+    // Filtres interactifs Publications & Veille
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const pubCards = document.querySelectorAll('.pub-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        pubCards.forEach((card) => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Animation d'apparition au défilement
     const revealElements = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
