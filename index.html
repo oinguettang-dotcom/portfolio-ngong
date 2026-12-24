@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OI NGUETTA NGUETTA — Architecte Cloud &amp; Infrastructures IT</title>
+  <meta name="description" content="OI NGUETTA NGUETTA — Architecte Cloud & Infrastructures IT | Cloud hybride | Microsoft Azure & Microsoft 365 | Active Directory & Entra ID | Cybersécurité | Fondateur & COO d'AFRIKA NT." />
+
+  <!-- Open Graph / Partage social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="OI NGUETTA — Architecte Cloud &amp; Infrastructures IT" />
+  <meta property="og:description" content="Cloud hybride, infrastructures d'entreprise, cybersécurité, automatisation et conseil (AFRIKA NT)." />
+  <meta property="og:image" content="./assets/portrait.jpg" />
+
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#FFFFFF',
+            surface: '#F7F5F4',
+            surfaceHover: '#EFECEB',
+            burgundy: '#6B162C',
+            burgundyLight: '#8A1E3A',
+            cyan: '#6B162C',
+            gold: '#B38B22',
+            goldLight: '#D4AF37',
+            ink: '#1A181B',
+            muted: '#5E565B',
+            line: '#E6E1DF',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F7F5F4;
+      --border: #E6E1DF;
+      --border-strong: #D8D1CE;
+      --border-gold: rgba(179, 139, 34, 0.35);
+      --burgundy: #6B162C;
+      --burgundy-hover: #8A1E3A;
+      --gold: #B38B22;
+      --gold-light: #D4AF37;
+      --cyan: #6B162C;
+      --text: #1A181B;
+      --muted: #5E565B;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(26, 24, 27, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 24, 27, 0.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    .eyebrow {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lead {
+      font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+      line-height: 1.75;
+      color: #363034;
+      font-weight: 400;
+      max-width: 62ch;
+    }
+
+    .lead strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(107, 22, 44, 0.35);
+      box-shadow: 0 20px 40px -24px rgba(107, 22, 44, 0.18), 0 8px 20px -16px rgba(179, 139, 34, 0.18);
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      transition: border-color 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      .job {
+        grid-template-columns: 240px 1fr;
+        gap: 2.5rem;
+        align-items: start;
+      }
+    }
+
+    .job:last-of-type {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .job:hover {
+      border-top-color: rgba(107, 22, 44, 0.35);
+    }
+
+    .job > span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      padding-top: 0.2rem;
+    }
+
+    .job h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.75rem);
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .contact a {
+      display: inline-block;
+      margin-top: 0.75rem;
+      color: var(--burgundy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.15rem;
+      transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+
+    .contact a:hover {
+      color: var(--burgundy-hover);
+      border-bottom-color: var(--burgundy-hover);
+      transform: translateX(4px);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      justify-content: space-between;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      footer {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-glass {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-pill {
+      display: inline-block;
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 0.85rem;
+      color: #2B2629;
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+      background: rgba(107, 22, 44, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-grid antialiased selection:bg-burgundy/15 selection:text-burgundy">
+
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-burgundy/[0.04] blur-[130px]"></div>
+    <div class="absolute bottom-[-15%] left-[-10%] h-[420px] w-[420px] rounded-full bg-gold/[0.06] blur-[140px]"></div>
+  </div>
+
+  <!-- 1. Header / Navigation -->
+  <header class="nav-glass sticky top-0 z-50">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-8">
+      <a href="#overview" class="font-display text-sm font-semibold tracking-[0.18em] text-ink uppercase transition-colors hover:text-burgundy">
+        OI NGUETTA NGUETTA
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-8 text-sm text-muted font-medium">
+        <a href="#overview" class="transition-colors hover:text-ink">Présentation</a>
+        <a href="#projects" class="transition-colors hover:text-ink">Projets</a>
+        <a href="#skills" class="transition-colors hover:text-ink">Compétences</a>
+        <a href="#experience" class="transition-colors hover:text-ink">Expérience</a>
+        <a href="#contact" class="rounded-full border border-burgundy/40 px-4 py-1.5 text-burgundy transition-all hover:bg-burgundy hover:text-white hover:border-burgundy">Contact</a>
+      </nav>
+
+      <button id="menu-toggle" aria-label="Ouvrir le menu de navigation" class="md:hidden rounded-lg border border-line p-2 text-ink transition-colors hover:border-burgundy/50">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-line bg-white/95 px-6 py-4 md:hidden">
+      <nav class="flex flex-col gap-4 text-sm text-muted font-medium">
+        <a href="#overview" class="mobile-link py-1 transition-colors hover:text-ink">Présentation</a>
+        <a href="#projects" class="mobile-link py-1 transition-colors hover:text-ink">Projets</a>
+        <a href="#skills" class="mobile-link py-1 transition-colors hover:text-ink">Compétences</a>
+        <a href="#experience" class="mobile-link py-1 transition-colors hover:text-ink">Expérience</a>
+        <a href="#contact" class="mobile-link py-1 text-burgundy font-semibold transition-colors hover:text-burgundyLight">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 lg:px-8">
+
+    <!-- 2. Hero / Aperçu du profil -->
+    <section id="overview" class="py-20 md:py-28 lg:py-32">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-6 reveal">
+          <p class="eyebrow">01 · Architecte Cloud &amp; Infrastructures IT</p>
+          <h1 class="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl leading-[1.08]">
+            Concevoir. Sécuriser. Transformer.
+          </h1>
+          <p class="mt-5 font-display text-lg text-gold sm:text-xl leading-relaxed font-medium">
+            Cloud hybride · Infrastructure d'entreprise · Cybersécurité · Automatisation
+          </p>
+
+          <div class="mt-8 border-l-2 border-burgundy/60 pl-6">
+            <p class="lead">Expérience en ingénierie systèmes et réseaux, infrastructures d'entreprise, Cloud hybride et cybersécurité, dans des environnements multi-sites. Fondateur, COO &amp; RSSI d'<strong>AFRIKA NT</strong>, dédié aux services managés, à la cybersécurité, au Cloud et à la transformation numérique.</p>
+          </div>
+
+          <p class="muted" style="margin-top:24px">
+            Abidjan, Côte d'Ivoire · Marché international ·
+            <a style="color:var(--burgundy)" href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener" class="font-medium underline decoration-gold underline-offset-4 transition-colors hover:text-burgundyLight">LinkedIn</a>
+          </p>
+        </div>
+
+        <!-- Editorial Portrait Card -->
+        <div class="lg:col-span-6 reveal" style="transition-delay: 120ms;">
+          <div class="relative overflow-hidden rounded-2xl border border-gold/40 bg-surface p-3 shadow-[0_24px_50px_-20px_rgba(107,22,44,0.2)] transition-transform duration-500 hover:-translate-y-1">
+            <div class="relative overflow-hidden rounded-xl border border-burgundy/25 bg-[#121113]">
+              <img
+                src="./assets/portrait.jpg"
+                alt="Portrait professionnel d'OI NGUETTA NGUETTA en blazer bordeaux"
+                loading="eager"
+                decoding="async"
+                class="aspect-[4/3] w-full object-contain object-center"
+              />
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-line pt-3.5 px-1 text-xs text-muted font-display tracking-wider uppercase font-medium">
+              <span class="text-ink font-semibold">OI NGUETTA NGUETTA</span>
+              <span class="text-burgundy">Abidjan · International</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-px w-full bg-line"></div>
+
+    <!-- 3. Projets sélectionnés -->
+    <section id="projects" class="py-20 md:py-28">
+      <div class="reveal mb-14 max-w-2xl">
+        <p class="eyebrow">02 · Projets sélectionnés</p>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          Études de cas d'architecture &amp; d'ingénierie.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article class="card reveal flex flex-col p-7">
+          <div class="mb-5 flex items-center justify-between">
+            <span class="font-display text-xs font-semibold tracking-widest text-gold">01</span>
+            <svg class="h-6 w-6 text-burgundy" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-ink leading-snug">
+            Architecture Active Directory &amp; Microsoft Entra ID (Identité Hybride)
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Consolidation, gouvernance OU/GPO, MFA, accès conditionnel et automatisation PowerShell.
+          </p>
+        </article>
+
+        <article class="card reveal flex flex-col p-7" style="transition-delay: 60ms;">
+          <div class="mb-5 flex items-center justify-between">
+            <span class="font-display text-xs font-semibold tracking-widest text-gold">02</span>
+            <svg class="h-6 w-6 text-burgundy" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-ink leading-snug">
+            Architecture Réseau d'Entreprise &amp; Sécurité Périmétrique
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Segmentation VLAN, politiques Fortinet au moindre privilège, durcissement DNS/DHCP et routage résilient.
+          </p>
+        </article>
+
+        <article class="card reveal flex flex-col p-7" style="transition-delay: 120ms;">
+          <div class="mb-5 flex items-center justify-between">
+            <span class="font-display text-xs font-semibold tracking-widest text-gold">03</span>
+            <svg class="h-6 w-6 text-burgundy" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-ink leading-snug">
+            Virtualisation Hyper-V, Haute Disponibilité &amp; Résilience
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Modèles Sysprep standardisés, haute disponibilité, sauvegardes et reprise après sinistre testée.
+          </p>
+        </article>
+
+        <article class="card reveal flex flex-col p-7">
+          <div class="mb-5 flex items-center justify-between">
+            <span class="font-display text-xs font-semibold tracking-widest text-gold">04</span>
+            <svg class="h-6 w-6 text-burgundy" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-ink leading-snug">
+            Supervision, Observabilité &amp; Centralisation des Logs
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Zabbix, Prometheus, Grafana, Elastic et corrélation centralisée des journaux système et sécurité.
+          </p>
+        </article>
+
+        <article class="card reveal flex flex-col p-7" style="transition-delay: 60ms;">
+          <div class="mb-5 flex items-center justify-between">
+            <span class="font-display text-xs font-semibold tracking-widest text-gold">05</span>
+            <svg class="h-6 w-6 text-burgundy" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-ink leading-snug">
+            Automatisation &amp; Standardisation des Opérations (PowerShell &amp; Ansible)
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Scripts idempotents (.psd1/.csv, -WhatIf, Pester v5, SHA-256) et playbooks déclaratifs Ansible.
+          </p>
+        </article>
+
+        <article class="card reveal flex flex-col p-7" style="transition-delay: 120ms;">
+          <div class="mb-5 flex items-center justify-between">
+            <span class="font-display text-xs font-semibold tracking-widest text-gold">06</span>
+            <svg class="h-6 w-6 text-burgundy" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-ink leading-snug">
+            AFRIKA NT — Conseil, Cybersécurité, Cloud &amp; Services Managés
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Stratégie, audits, transformation Cloud et gouvernance de la sécurité.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="h-px w-full bg-line"></div>
+
+    <!-- 4. Compétences & Domaines -->
+    <section id="skills" class="py-20 md:py-28">
+      <div class="reveal mb-14 max-w-2xl">
+        <p class="eyebrow">03 · Compétences</p>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          Domaines techniques clés.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="card reveal p-7">
+          <h3 class="font-display text-lg font-semibold text-ink mb-5">Infrastructure &amp; Systems Engineering</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill">Windows Server</span>
+            <span class="skill-pill">Active Directory</span>
+            <span class="skill-pill">Hyper-V</span>
+            <span class="skill-pill">Linux</span>
+            <span class="skill-pill">DNS / DHCP / GPO</span>
+            <span class="skill-pill">Multi-site</span>
+          </div>
+        </div>
+
+        <div class="card reveal p-7" style="transition-delay: 60ms;">
+          <h3 class="font-display text-lg font-semibold text-ink mb-5">Cybersecurity &amp; IT Governance</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill">Durcissement AD</span>
+            <span class="skill-pill">PAWs / Tier 0</span>
+            <span class="skill-pill">Fortinet</span>
+            <span class="skill-pill">Kaspersky</span>
+            <span class="skill-pill">Wazuh</span>
+            <span class="skill-pill">Microsoft Sentinel</span>
+            <span class="skill-pill">PRA/PCA</span>
+          </div>
+        </div>
+
+        <div class="card reveal p-7">
+          <h3 class="font-display text-lg font-semibold text-ink mb-5">Cloud, Automation &amp; DevOps</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill">Microsoft Azure</span>
+            <span class="skill-pill">Microsoft 365</span>
+            <span class="skill-pill">Microsoft Entra ID</span>
+            <span class="skill-pill">PowerShell idempotent</span>
+            <span class="skill-pill">Ansible</span>
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">Zabbix / Prometheus / Grafana</span>
+          </div>
+        </div>
+
+        <div class="card reveal p-7" style="transition-delay: 60ms;">
+          <h3 class="font-display text-lg font-semibold text-ink mb-5">IT Leadership &amp; Consulting</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill">Architecture IT</span>
+            <span class="skill-pill">Stratégie &amp; Gouvernance</span>
+            <span class="skill-pill">Services managés (MSP/MSSP)</span>
+            <span class="skill-pill">Transformation numérique</span>
+            <span class="skill-pill">Pilotage de projets</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-px w-full bg-line"></div>
+
+    <!-- 5. Expérience (SANS AUCUNE DATE) -->
+    <section id="experience" class="py-20 md:py-28 reveal">
+      <p class="eyebrow">04 · Expérience</p>
+      <h2 class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl mb-12">
+        Des opérations à l'architecture.
+      </h2>
+
+      <div class="job">
+        <span class="muted">YESHIGROUP</span>
+        <div>
+          <h3>Systems, Networks &amp; Cloud Engineer</h3>
+          <p class="muted text-sm leading-relaxed sm:text-base">Infrastructure d'entreprise multi-sites, Active Directory, Hyper-V, DNS / DHCP / GPO, Cloud hybride, Microsoft Entra ID, durcissement sécurité, automatisation PowerShell et supervision.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <span class="muted">AFRIKA NT</span>
+        <div>
+          <h3>Founder · COO · RSSI</h3>
+          <p class="muted text-sm leading-relaxed sm:text-base">Stratégie, opérations, gouvernance SSI, offres MSP / MSSP, conseil Azure et Microsoft 365, partenariats stratégiques.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <span class="muted">SUTEC</span>
+        <div>
+          <h3>IT Site Manager</h3>
+          <p class="muted text-sm leading-relaxed sm:text-base">Opérations et infrastructure IT sur site, services réseau locaux, coordination du support et continuité de service.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <span class="muted">RIMCO</span>
+        <div>
+          <h3>IT Support Technician</h3>
+          <p class="muted text-sm leading-relaxed sm:text-base">Support utilisateurs, incidents matériels et logiciels, déploiement, configuration et maintenance des postes.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <span class="muted">SETACI</span>
+        <div>
+          <h3>IT / Telecommunications Technician</h3>
+          <p class="muted text-sm leading-relaxed sm:text-base">Opérations techniques, installation d'équipements, maintenance, dépannage et support utilisateurs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Section Contact -->
+    <section id="contact" class="py-24 md:py-32 reveal">
+      <p class="eyebrow">05 · Contact</p>
+      <p class="contact">Ouvert aux opportunités<br>internationales &amp; partenariats.<br>
+        <a href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener">Échanger sur LinkedIn →</a>
+      </p>
+    </section>
+
+    <footer>
+      <span class="font-semibold text-ink">OI NGUETTA NGUETTA</span>
+      <span>Cloud · Infrastructure · Cybersécurité · AFRIKA NT</span>
+    </footer>
+  </main>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      revealElements.forEach((el) => observer.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>
