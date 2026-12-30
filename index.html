@@ -635,24 +635,20 @@
       </div>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-3" id="publications-grid">
-        <!-- Carte 1 : Article / Lab -->
-        <article class="card pub-card reveal flex flex-col justify-between p-7" data-category="article">
-          <div>
-            <div class="mb-4 flex items-center justify-between text-xs font-display font-semibold uppercase tracking-wider">
-              <span class="text-burgundy">Article · Lab</span>
-              <span class="text-muted">GitHub</span>
+        <!-- Articles synchronisés depuis le blog technique -->
+        <div id="blog-publications-container" class="contents">
+          <article class="card pub-card reveal flex flex-col justify-between p-7" data-category="article">
+            <div>
+              <div class="mb-4 flex items-center justify-between text-xs font-display font-semibold uppercase tracking-wider">
+                <span class="text-burgundy">Articles · Labs</span>
+                <span class="text-muted">Blog technique</span>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-ink leading-snug">Chargement des derniers articles…</h3>
+              <p class="mt-3 text-sm leading-relaxed text-muted">Les publications du blog sont récupérées automatiquement.</p>
             </div>
-            <h3 class="font-display text-lg font-semibold text-ink leading-snug">
-              iam-hybrid-lab : Durcissement AD &amp; Identité Hybride
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-muted">
-              Provisioning PowerShell idempotent, isolation Tier 0/1/2, scénarios offensifs/défensifs (Kerberoasting, AD CS) et suivi PingCastle.
-            </p>
-          </div>
-          <a href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline">
-            Lire le retour d'expérience →
-          </a>
-        </article>
+            <a href="https://blog-ngong.vercel.app/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline">Accéder au blog →</a>
+          </article>
+        </div>
 
         <!-- Carte 2 : Post LinkedIn -->
         <article class="card pub-card reveal flex flex-col justify-between p-7" data-category="linkedin" style="transition-delay: 60ms;">
@@ -776,25 +772,87 @@
       });
     }
 
+    // Publications du blog : source unique = articles.json du blog technique.
+    const blogArticlesUrl = 'https://blog-ngong.vercel.app/articles.json';
+    const blogBaseUrl = 'https://blog-ngong.vercel.app/';
+    const publicationsGrid = document.getElementById('publications-grid');
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    async function loadBlogPublications() {
+      const container = document.getElementById('blog-publications-container');
+      if (!container) return;
+      try {
+        const response = await fetch(blogArticlesUrl, { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const articles = await response.json();
+        const published = articles
+          .filter((article) => article && article.slug && article.file && article.title && article.status !== 'draft')
+          .slice(0, 3);
+
+        if (!published.length) {
+          container.innerHTML = '<p class="col-span-full text-sm text-muted">Les prochains articles seront bientôt disponibles.</p>';
+          return;
+        }
+
+        container.innerHTML = published.map((article, index) => {
+          const slug = encodeURIComponent(article.slug);
+          const title = escapeHtml(article.title);
+          const summary = escapeHtml(article.summary || 'Lire cet article technique sur le blog.');
+          const categories = escapeHtml((article.categories || []).join(' · '));
+          const date = escapeHtml(article.date || '');
+          return `
+            <article class="card pub-card reveal flex flex-col justify-between p-7" data-category="article" style="transition-delay: ${index * 60}ms;">
+              <div>
+                <div class="mb-4 flex items-center justify-between text-xs font-display font-semibold uppercase tracking-wider">
+                  <span class="text-burgundy">Article · ${categories}</span>
+                  <span class="text-muted">${date}</span>
+                </div>
+                <h3 class="font-display text-lg font-semibold text-ink leading-snug">${title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-muted">${summary}</p>
+              </div>
+              <a href="${blogBaseUrl}?article=${slug}" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline">Lire l'article →</a>
+            </article>`;
+        }).join('');
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          container.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+        } else {
+          container.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
+        }
+        applyPublicationFilter(document.querySelector('.filter-btn.active')?.getAttribute('data-filter') || 'all');
+      } catch (error) {
+        container.innerHTML = '<article class="card p-7"><h3 class="font-display text-lg font-semibold">Blog technique</h3><p class="mt-3 text-sm text-muted">Les articles ne sont momentanément pas disponibles. Consulte le blog directement.</p><a href="' + blogBaseUrl + '" class="mt-5 inline-flex text-sm font-medium text-burgundy hover:underline">Ouvrir le blog →</a></article>';
+      }
+    }
+
     // Filtres interactifs Publications & Veille
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const pubCards = document.querySelectorAll('.pub-card');
-
+    function applyPublicationFilter(filter) {
+      document.querySelectorAll('.pub-card').forEach((card) => {
+        card.style.display = (filter === 'all' || card.getAttribute('data-category') === filter) ? 'flex' : 'none';
+      });
+    }
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
+        filterButtons.forEach((item) => item.classList.remove('active'));
         btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter');
-        pubCards.forEach((card) => {
-          if (filter === 'all' || card.getAttribute('data-category') === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+        applyPublicationFilter(btn.getAttribute('data-filter'));
       });
     });
+    loadBlogPublications();
 
     // Animation d'apparition au défilement
     const revealElements = document.querySelectorAll('.reveal');
