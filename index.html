@@ -719,17 +719,62 @@
     </section>
 
     <!-- 8. Section Contact -->
-    <section id="contact" class="py-24 md:py-32 reveal">
-      <p class="eyebrow">07 · Contact</p>
-      <p class="contact">Ouvert aux opportunités<br>internationales &amp; partenariats.<br>
-        <a href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener">Échanger sur LinkedIn →</a>
-      </p>
+    <section id="contact" class="relative isolate -mx-5 overflow-hidden bg-[#160d13] px-5 py-20 text-white sm:-mx-8 sm:px-8 md:py-28 xl:-mx-12 xl:px-12 reveal">
+      <div class="pointer-events-none absolute inset-0 -z-10 opacity-40" style="background:radial-gradient(ellipse at 15% 15%,rgba(133,31,58,.42),transparent 45%),radial-gradient(ellipse at 90% 90%,rgba(190,151,52,.18),transparent 42%)"></div>
+      <div class="mx-auto grid w-full max-w-[1720px] gap-12 lg:grid-cols-[1.3fr_.7fr] lg:gap-20">
+        <div>
+          <p class="eyebrow !text-[#d8b84e]">08 · Contact</p>
+          <h2 class="mt-4 max-w-3xl font-display text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">Construisons et sécurisons vos infrastructures de demain.</h2>
+          <p class="mt-6 max-w-2xl text-base leading-7 text-white/70">Pour une mission d'architecture, un projet Cloud hybride, une démarche de cybersécurité, un partenariat ou un échange professionnel, prenons contact.</p>
+          <a href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-3 rounded-full bg-[#d8b84e] px-6 py-3 text-sm font-semibold text-[#21151a] transition hover:-translate-y-0.5 hover:bg-white">Me contacter sur LinkedIn <span aria-hidden="true">↗</span></a>
+          <div class="mt-12 grid gap-7 border-t border-white/15 pt-8 sm:grid-cols-2">
+            <div class="flex items-start gap-3">
+              <span class="text-xl text-[#d8b84e]" aria-hidden="true">in</span>
+              <div><p class="font-semibold text-white">LinkedIn</p><a class="mt-1 inline-block text-sm text-white/60 hover:text-[#e6ca70]" href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener">Consulter mon profil professionnel ↗</a></div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-xl text-[#d8b84e]" aria-hidden="true">↗</span>
+              <div><p class="font-semibold text-white">Blog technique NGONG</p><a class="mt-1 inline-block text-sm text-white/60 hover:text-[#e6ca70]" href="https://blog-ngong.vercel.app/" target="_blank" rel="noopener">Lire mes publications techniques ↗</a></div>
+            </div>
+          </div>
+        </div>
+        <aside class="self-center rounded-2xl border border-white/15 bg-white/[.04] p-7 sm:p-9">
+          <p class="text-xs font-semibold uppercase tracking-[.2em] text-[#d8b84e]">Domaines d'intervention</p>
+          <ul class="mt-6 space-y-4 text-sm leading-6 text-white/80">
+            <li class="flex gap-3"><span class="text-[#d8b84e]">◆</span> Architecture IT &amp; Cloud hybride</li>
+            <li class="flex gap-3"><span class="text-[#d8b84e]">◆</span> Active Directory &amp; Microsoft Entra</li>
+            <li class="flex gap-3"><span class="text-[#d8b84e]">◆</span> Cybersécurité &amp; gouvernance SSI</li>
+            <li class="flex gap-3"><span class="text-[#d8b84e]">◆</span> Automatisation, supervision &amp; DevOps</li>
+          </ul>
+          <div class="mt-8 border-t border-white/15 pt-6">
+            <p class="text-xs uppercase tracking-[.16em] text-white/45">Signature</p>
+            <p class="mt-2 font-display text-lg font-semibold text-white">Designing. Securing. Transforming.</p>
+            <p class="mt-1 text-sm text-[#d8b84e]">NGONG · AFRIKA NT</p>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <footer>
-      <span class="font-semibold text-ink">OI NGUETTA NGUETTA</span>
-      <span>Designing. Securing. Transforming. · Cloud · Infrastructure · Cybersecurity</span>
-      <a href="https://blog-ngong.vercel.app/" target="_blank" rel="noopener" class="text-burgundy hover:underline">Blog technique NGONG ↗</a>
+    <footer class="grid gap-10 border-t border-line py-12 sm:grid-cols-[1fr_auto] sm:items-start">
+      <div>
+        <p class="font-display text-base font-semibold tracking-wide text-ink">OI NGUETTA NGUETTA</p>
+        <p class="mt-3 max-w-xl text-sm leading-6 text-muted">IT Infrastructure &amp; Cloud Architect — conception, sécurisation et transformation des infrastructures d'entreprise.</p>
+        <p class="mt-3 text-xs text-muted">Designing. Securing. Transforming. · NGONG</p>
+        <div class="mt-5 flex flex-wrap gap-4 text-sm">
+          <a href="https://www.linkedin.com/in/oi-nguetta-9a713520a" target="_blank" rel="noopener" class="text-burgundy hover:underline">LinkedIn ↗</a>
+          <a href="https://blog-ngong.vercel.app/" target="_blank" rel="noopener" class="text-burgundy hover:underline">Blog technique ↗</a>
+        </div>
+      </div>
+      <nav aria-label="Navigation de pied de page" class="sm:min-w-40">
+        <p class="text-xs font-semibold uppercase tracking-[.18em] text-burgundy">Navigation</p>
+        <ul class="mt-4 space-y-3 text-sm text-muted">
+          <li><a href="#overview" class="hover:text-burgundy">Accueil</a></li>
+          <li><a href="#about" class="hover:text-burgundy">À propos</a></li>
+          <li><a href="#projects" class="hover:text-burgundy">Projets</a></li>
+          <li><a href="#publications" class="hover:text-burgundy">Publications</a></li>
+          <li><a href="#contact" class="hover:text-burgundy">Contact</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
 
